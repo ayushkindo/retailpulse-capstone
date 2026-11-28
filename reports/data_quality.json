@@ -1,0 +1,239 @@
+{
+  "passed": true,
+  "summary": {
+    "validated_at": "2026-11-27T15:38:42+00:00",
+    "passed": true,
+    "rows": 1033034,
+    "columns": 29,
+    "customers": 5942,
+    "invoices": 53628,
+    "date_min": "2009-12-01 07:45:00",
+    "date_max": "2011-12-09 12:50:00",
+    "missing_customer_share": 0.2276,
+    "missing_description_share": 0.0041,
+    "duplicate_invoice_lines": 0,
+    "negative_price_rows": 5,
+    "outlier_share": 0.0822,
+    "revenue_total": 20317032.457999997
+  },
+  "checks": [
+    {
+      "Check": "Required columns present",
+      "Status": "PASS",
+      "Details": "All required columns present"
+    },
+    {
+      "Check": "Pandera schema",
+      "Status": "PASS",
+      "Details": "All declared dtypes and value checks passed"
+    },
+    {
+      "Check": "Minimum row count",
+      "Status": "PASS",
+      "Details": "1,033,034 rows (minimum 1,000)"
+    },
+    {
+      "Check": "Missing Customer ID threshold",
+      "Status": "PASS",
+      "Details": "22.76% missing (limit 30.00%)"
+    },
+    {
+      "Check": "Missing description threshold",
+      "Status": "PASS",
+      "Details": "0.41% missing (limit 1.00%)"
+    },
+    {
+      "Check": "Invoice date range",
+      "Status": "PASS",
+      "Details": "2009-12-01 07:45:00 to 2011-12-09 12:50:00"
+    },
+    {
+      "Check": "Duplicate invoice lines",
+      "Status": "PASS",
+      "Details": "0 duplicates"
+    },
+    {
+      "Check": "Quantity is non-zero",
+      "Status": "PASS",
+      "Details": "0 zero rows"
+    },
+    {
+      "Check": "Negative prices flagged (warning)",
+      "Status": "WARN",
+      "Details": "5 accounting adjustment row(s); excluded from sales and revenue"
+    },
+    {
+      "Check": "Revenue arithmetic",
+      "Status": "PASS",
+      "Details": "max diff 0.0000"
+    },
+    {
+      "Check": "Cancellation flag consistency",
+      "Status": "PASS",
+      "Details": "Flags match C-prefixed invoices"
+    },
+    {
+      "Check": "Return flag consistency",
+      "Status": "PASS",
+      "Details": "Negative quantities are flagged as returns"
+    },
+    {
+      "Check": "Country region populated",
+      "Status": "PASS",
+      "Details": "No null regions"
+    },
+    {
+      "Check": "Outlier share (warning)",
+      "Status": "WARN",
+      "Details": "8.22% flagged by IQR; retained with flags"
+    }
+  ],
+  "missingness": [
+    {
+      "Column": "customer_id",
+      "Missing count": 235151,
+      "Missing %": 22.76
+    },
+    {
+      "Column": "description",
+      "Missing count": 4275,
+      "Missing %": 0.41
+    },
+    {
+      "Column": "description_norm",
+      "Missing count": 4275,
+      "Missing %": 0.41
+    },
+    {
+      "Column": "quantity",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "invoice_no",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "invoice_date",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "unit_price",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "country",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "source_sheet",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "is_cancellation",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "is_return",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "is_missing_customer",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "stock_code",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "is_zero_or_negative_price",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "revenue",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "product_category",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "is_outlier_quantity",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "is_outlier_price",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "invoice_year",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "invoice_month",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "invoice_day",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "invoice_quarter",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "invoice_week",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "invoice_weekday",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "invoice_hour",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "is_weekend",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "country_canonical",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "country_region",
+      "Missing count": 0,
+      "Missing %": 0.0
+    },
+    {
+      "Column": "country_subregion",
+      "Missing count": 0,
+      "Missing %": 0.0
+    }
+  ],
+  "errors": []
+}

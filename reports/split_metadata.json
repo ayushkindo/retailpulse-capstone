@@ -1,0 +1,10 @@
+{
+  "train_snapshot": "2010-12-01",
+  "test_snapshot": "2011-06-01",
+  "train_rows": 4266,
+  "test_rows": 4338,
+  "train_churn_rate": 0.5192217533989686,
+  "test_churn_rate": 0.43084370677731676,
+  "observation_months": 12,
+  "label_months": 6
+}

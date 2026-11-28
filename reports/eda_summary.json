@@ -1,0 +1,338 @@
+{
+  "generated_at": "2026-11-27T15:39:38.829732+00:00",
+  "date_min": "2009-12-01 07:45:00",
+  "date_max": "2011-12-09 12:50:00",
+  "rows": 1033034,
+  "customers": 5942,
+  "invoices": 53628,
+  "total_revenue": 20475708.597999997,
+  "orders": 40077,
+  "average_order_value": 510.90921471167997,
+  "top_country": "United Kingdom",
+  "top_country_share": 0.8502584505769201,
+  "top_20pct_product_revenue_share": 0.7879591835750152,
+  "return_rate": 0.09132075899930253,
+  "churn_rate": 0.43084370677731676,
+  "rfm_segments": [
+    {
+      "rfm_segment": "Champions",
+      "customers": 978,
+      "revenue": 5481155.322,
+      "churn_rate": 0.07770961145194274
+    },
+    {
+      "rfm_segment": "Loyal",
+      "customers": 676,
+      "revenue": 1188506.462,
+      "churn_rate": 0.3343195266272189
+    },
+    {
+      "rfm_segment": "Need Attention",
+      "customers": 857,
+      "revenue": 636658.31,
+      "churn_rate": 0.4795799299883314
+    },
+    {
+      "rfm_segment": "At Risk",
+      "customers": 647,
+      "revenue": 540008.79,
+      "churn_rate": 0.5780525502318392
+    },
+    {
+      "rfm_segment": "Hibernating",
+      "customers": 867,
+      "revenue": 195701.57,
+      "churn_rate": 0.7197231833910035
+    },
+    {
+      "rfm_segment": "New / Promising",
+      "customers": 313,
+      "revenue": 139292.78,
+      "churn_rate": 0.5047923322683706
+    }
+  ],
+  "monthly_revenue": [
+    {
+      "month": "2009-12-01",
+      "revenue": 822483.95,
+      "orders": 1682,
+      "customers": 955,
+      "returned_units": 25771,
+      "return_rate": 0.057112527480320543,
+      "aov": 488.99164684898926
+    },
+    {
+      "month": "2010-01-01",
+      "revenue": 651155.112,
+      "orders": 1105,
+      "customers": 720,
+      "returned_units": 20724,
+      "return_rate": 0.05037482134002275,
+      "aov": 589.2806443438914
+    },
+    {
+      "month": "2010-02-01",
+      "revenue": 551504.726,
+      "orders": 1201,
+      "customers": 772,
+      "returned_units": 24361,
+      "return_rate": 0.059967014572666406,
+      "aov": 459.2046011656953
+    },
+    {
+      "month": "2010-03-01",
+      "revenue": 830915.261,
+      "orders": 1681,
+      "customers": 1057,
+      "returned_units": 42302,
+      "return_rate": 0.07443237003983615,
+      "aov": 494.29819214753127
+    },
+    {
+      "month": "2010-04-01",
+      "revenue": 678875.252,
+      "orders": 1462,
+      "customers": 942,
+      "returned_units": 35270,
+      "return_rate": 0.08774177498600659,
+      "aov": 464.34695759233927
+    },
+    {
+      "month": "2010-05-01",
+      "revenue": 657705.5,
+      "orders": 1500,
+      "customers": 966,
+      "returned_units": 61238,
+      "return_rate": 0.1339689262446785,
+      "aov": 438.4703333333333
+    },
+    {
+      "month": "2010-06-01",
+      "revenue": 749537.31,
+      "orders": 1645,
+      "customers": 1041,
+      "returned_units": 27276,
+      "return_rate": 0.06283402749622204,
+      "aov": 455.64578115501524
+    },
+    {
+      "month": "2010-07-01",
+      "revenue": 648810.27,
+      "orders": 1529,
+      "customers": 928,
+      "returned_units": 57415,
+      "return_rate": 0.1452404442083428,
+      "aov": 424.33634401569657
+    },
+    {
+      "month": "2010-08-01",
+      "revenue": 695251.91,
+      "orders": 1425,
+      "customers": 911,
+      "returned_units": 70987,
+      "return_rate": 0.13064282519917478,
+      "aov": 487.8960771929825
+    },
+    {
+      "month": "2010-09-01",
+      "revenue": 921696.991,
+      "orders": 1839,
+      "customers": 1145,
+      "returned_units": 115807,
+      "return_rate": 0.1655163641197077,
+      "aov": 501.1946661228929
+    },
+    {
+      "month": "2010-10-01",
+      "revenue": 1161902.22,
+      "orders": 2301,
+      "customers": 1497,
+      "returned_units": 22620,
+      "return_rate": 0.03519987052921185,
+      "aov": 504.955332464146
+    },
+    {
+      "month": "2010-11-01",
+      "revenue": 1464293.142,
+      "orders": 2747,
+      "customers": 1607,
+      "returned_units": 59847,
+      "return_rate": 0.07623743961844975,
+      "aov": 533.0517444484892
+    },
+    {
+      "month": "2010-12-01",
+      "revenue": 821452.73,
+      "orders": 1559,
+      "customers": 885,
+      "returned_units": 20056,
+      "return_rate": 0.053047675725715795,
+      "aov": 526.9100256574727
+    },
+    {
+      "month": "2011-01-01",
+      "revenue": 689811.61,
+      "orders": 1086,
+      "customers": 741,
+      "returned_units": 88749,
+      "return_rate": 0.18650703586019066,
+      "aov": 635.1856445672191
+    },
+    {
+      "month": "2011-02-01",
+      "revenue": 522545.56,
+      "orders": 1100,
+      "customers": 758,
+      "returned_units": 8700,
+      "return_rate": 0.02983191260278294,
+      "aov": 475.0414181818182
+    },
+    {
+      "month": "2011-03-01",
+      "revenue": 716215.26,
+      "orders": 1454,
+      "customers": 974,
+      "returned_units": 32858,
+      "return_rate": 0.08024774274221713,
+      "aov": 492.58270976616234
+    },
+    {
+      "month": "2011-04-01",
+      "revenue": 536968.491,
+      "orders": 1246,
+      "customers": 856,
+      "returned_units": 23077,
+      "return_rate": 0.06971271485968039,
+      "aov": 430.9538451043339
+    },
+    {
+      "month": "2011-05-01",
+      "revenue": 769281.76,
+      "orders": 1681,
+      "customers": 1056,
+      "returned_units": 19034,
+      "return_rate": 0.04597229199675387,
+      "aov": 457.6334086853064
+    },
+    {
+      "month": "2011-06-01",
+      "revenue": 760547.01,
+      "orders": 1533,
+      "customers": 991,
+      "returned_units": 52688,
+      "return_rate": 0.1194200349502152,
+      "aov": 496.116771037182
+    },
+    {
+      "month": "2011-07-01",
+      "revenue": 718076.121,
+      "orders": 1475,
+      "customers": 949,
+      "returned_units": 16422,
+      "return_rate": 0.03946505172848852,
+      "aov": 486.8312684745763
+    },
+    {
+      "month": "2011-08-01",
+      "revenue": 757841.38,
+      "orders": 1361,
+      "customers": 935,
+      "returned_units": 18816,
+      "return_rate": 0.042779581480369956,
+      "aov": 556.8268772961059
+    },
+    {
+      "month": "2011-09-01",
+      "revenue": 1056435.192,
+      "orders": 1837,
+      "customers": 1266,
+      "returned_units": 25500,
+      "return_rate": 0.042851885398934246,
+      "aov": 575.0872030484486
+    },
+    {
+      "month": "2011-10-01",
+      "revenue": 1151263.73,
+      "orders": 2040,
+      "customers": 1364,
+      "returned_units": 56624,
+      "return_rate": 0.08355898963038605,
+      "aov": 564.3449656862745
+    },
+    {
+      "month": "2011-11-01",
+      "revenue": 1503329.78,
+      "orders": 2769,
+      "customers": 1664,
+      "returned_units": 31286,
+      "return_rate": 0.039989109914451475,
+      "aov": 542.9143300830625
+    },
+    {
+      "month": "2011-12-01",
+      "revenue": 637808.33,
+      "orders": 819,
+      "customers": 615,
+      "returned_units": 88707,
+      "return_rate": 0.22048866573871545,
+      "aov": 778.7647496947496
+    }
+  ],
+  "top_categories": [
+    {
+      "product_category": "Other",
+      "revenue": 10010852.551,
+      "units": 5068483
+    },
+    {
+      "product_category": "Home Decor",
+      "revenue": 2788148.03,
+      "units": 1434662
+    },
+    {
+      "product_category": "Kitchen & Dining",
+      "revenue": 2034133.94,
+      "units": 995706
+    },
+    {
+      "product_category": "Bags & Accessories",
+      "revenue": 2031679.41,
+      "units": 1267512
+    },
+    {
+      "product_category": "Cards & Stationery",
+      "revenue": 1091397.43,
+      "units": 1029907
+    },
+    {
+      "product_category": "Christmas",
+      "revenue": 732988.26,
+      "units": 527928
+    },
+    {
+      "product_category": "Garden",
+      "revenue": 414041.52,
+      "units": 232894
+    },
+    {
+      "product_category": "Textiles",
+      "revenue": 390867.247,
+      "units": 139334
+    },
+    {
+      "product_category": "Seasonal & Party",
+      "revenue": 369823.25,
+      "units": 165083
+    },
+    {
+      "product_category": "Toys & Games",
+      "revenue": 323942.59,
+      "units": 152036
+    },
+    {
+      "product_category": "Jewellery",
+      "revenue": 287834.37,
+      "units": 191300
+    }
+  ]
+}

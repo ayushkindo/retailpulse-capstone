@@ -1,0 +1,20 @@
+{
+  "selected_features": [
+    "avg_basket_items",
+    "avg_unit_price",
+    "frequency_orders",
+    "items_total",
+    "max_order_value",
+    "monetary_last_90d",
+    "monetary_total",
+    "nov_dec_revenue_share",
+    "orders_last_90d",
+    "purchase_interval_mean",
+    "purchase_interval_std",
+    "q4_revenue_share",
+    "recency_days",
+    "tenure_days",
+    "unique_products"
+  ],
+  "k": 10
+}

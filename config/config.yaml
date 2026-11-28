@@ -1,0 +1,65 @@
+project:
+  name: RetailPulse
+  seed: 42
+  version: 0.1.0
+
+data:
+  source_url: "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip"
+  dataset_page: "https://archive.ics.uci.edu/dataset/502/online+retail+ii"
+  citation: "Chen, D. (2012). Online Retail II. UCI Machine Learning Repository. DOI: 10.24432/C5CG6D."
+  raw_dir: data/raw
+  sample_dir: data/sample
+  interim_dir: data/interim
+  processed_dir: data/processed
+  reference_dir: data/reference
+  sqlite_dir: data/sqlite
+  sample_rows: 80000
+  sample_customers: 1200
+  sample_seed: 42
+  country_api_url: "https://api.worldbank.org/v2/country?format=json&per_page=400"
+  country_api_timeout: 30
+  country_api_retries: 3
+
+cleaning:
+  min_invoice_date: "2009-12-01"
+  max_invoice_date: "2011-12-31"
+  missing_customer_policy: "exclude_from_customer_model_keep_for_revenue"
+  outlier_iqr_multiplier: 3.0
+  outlier_z_threshold: 5.0
+
+validation:
+  max_missing_customer_id: 0.30
+  max_missing_description: 0.01
+  max_unit_price: 50000.0
+  max_quantity: 200000
+  min_rows: 1000
+
+features:
+  snapshot_dates:
+    - "2010-12-01"
+    - "2011-06-01"
+  observation_months: 12
+  label_months: 6
+  min_orders_observation: 1
+  top_product_terms: 100
+  text_max_chars: 4000
+
+model:
+  test_snapshot: "2011-06-01"
+  train_snapshot: "2010-12-01"
+  random_state: 42
+  cv_folds: 3
+  n_iter_search: 6
+  recall_target: 0.60
+  top_k_features: 10
+
+mlflow:
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment_name: "retailpulse-churn"
+  registry_model_name: "retailpulse_churn"
+  ui_port: 5000
+
+dashboard:
+  port: 8501
+  risk_threshold_high: 0.60
+  risk_threshold_medium: 0.35

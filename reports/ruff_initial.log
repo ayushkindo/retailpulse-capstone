@@ -1,0 +1,355 @@
+F401 [*] `re` imported but unused
+ --> src\retailpulse\clean.py:6:8
+  |
+5 | import logging
+6 | import re
+  |        ^^
+7 | from typing import Any
+  |
+help: Remove unused import: `re`
+  |
+5 | import logging
+  - import re
+6 | from typing import Any
+  |
+
+F401 [*] `retailpulse.modeling.predict_frame` imported but unused
+  --> src\retailpulse\dashboard_data.py:14:34
+   |
+12 | from retailpulse.clean import revenue_transactions
+13 | from retailpulse.features import add_rfm_segments, add_risk_bands
+14 | from retailpulse.modeling import predict_frame
+   |                                  ^^^^^^^^^^^^^
+15 | from retailpulse.utils import read_json, safe_divide, write_json
+   |
+help: Remove unused import: `retailpulse.modeling.predict_frame`
+   |
+13 | from retailpulse.features import add_rfm_segments, add_risk_bands
+   - from retailpulse.modeling import predict_frame
+14 | from retailpulse.utils import read_json, safe_divide, write_json
+   |
+
+F841 Local variable `risk_by_segment` is assigned to but never used
+   --> src\retailpulse\dashboard_data.py:144:5
+    |
+142 |         .reset_index()
+143 |     )
+144 |     risk_by_segment = segments.copy()
+    |     ^^^^^^^^^^^^^^^
+145 |
+146 |     top_risk = customers.sort_values("churn_probability", ascending=False).head(100)[
+    |
+help: Remove assignment to unused variable `risk_by_segment`
+    |
+143 |     )
+    -     risk_by_segment = segments.copy()
+144 +     segments.copy()
+145 |
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+F841 Local variable `returns` is assigned to but never used
+   --> src\retailpulse\eda.py:408:5
+    |
+406 |     products = plot_products(clean, figures_dir, figures_dir / "03_top_products.html")
+407 |     category = plot_category_mix(clean, figures_dir / "05_category_mix.png")
+408 |     returns = plot_returns(clean, figures_dir / "06_returns_monthly.png")
+    |     ^^^^^^^
+409 |     rfm = plot_rfm(features, figures_dir)
+410 |     corr = plot_correlation(features, figures_dir / "09_correlation_heatmap.png")
+    |
+help: Remove assignment to unused variable `returns`
+    |
+407 |     category = plot_category_mix(clean, figures_dir / "05_category_mix.png")
+    -     returns = plot_returns(clean, figures_dir / "06_returns_monthly.png")
+408 +     plot_returns(clean, figures_dir / "06_returns_monthly.png")
+409 |     rfm = plot_rfm(features, figures_dir)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+F841 Local variable `corr` is assigned to but never used
+   --> src\retailpulse\eda.py:410:5
+    |
+408 |     returns = plot_returns(clean, figures_dir / "06_returns_monthly.png")
+409 |     rfm = plot_rfm(features, figures_dir)
+410 |     corr = plot_correlation(features, figures_dir / "09_correlation_heatmap.png")
+    |     ^^^^
+411 |     cohort = plot_cohort_retention(clean, figures_dir / "10_cohort_retention.png")
+412 |     plot_distributions(features, figures_dir / "11_feature_distributions.png")
+    |
+help: Remove assignment to unused variable `corr`
+    |
+409 |     rfm = plot_rfm(features, figures_dir)
+    -     corr = plot_correlation(features, figures_dir / "09_correlation_heatmap.png")
+410 +     plot_correlation(features, figures_dir / "09_correlation_heatmap.png")
+411 |     cohort = plot_cohort_retention(clean, figures_dir / "10_cohort_retention.png")
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+F841 Local variable `cohort` is assigned to but never used
+   --> src\retailpulse\eda.py:411:5
+    |
+409 |     rfm = plot_rfm(features, figures_dir)
+410 |     corr = plot_correlation(features, figures_dir / "09_correlation_heatmap.png")
+411 |     cohort = plot_cohort_retention(clean, figures_dir / "10_cohort_retention.png")
+    |     ^^^^^^
+412 |     plot_distributions(features, figures_dir / "11_feature_distributions.png")
+413 |     write_profile_report(clean, features, reports_dir / "profile.html")
+    |
+help: Remove assignment to unused variable `cohort`
+    |
+410 |     corr = plot_correlation(features, figures_dir / "09_correlation_heatmap.png")
+    -     cohort = plot_cohort_retention(clean, figures_dir / "10_cohort_retention.png")
+411 +     plot_cohort_retention(clean, figures_dir / "10_cohort_retention.png")
+412 |     plot_distributions(features, figures_dir / "11_feature_distributions.png")
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+F401 [*] `retailpulse.config.path_for` imported but unused
+  --> src\retailpulse\ingest\download.py:15:32
+   |
+13 | import requests
+14 |
+15 | from retailpulse.config import path_for
+   |                                ^^^^^^^^
+16 | from retailpulse.utils import ensure_dir, sha256_file, utc_now_iso, write_json
+   |
+help: Remove unused import: `retailpulse.config.path_for`
+   |
+14 |
+   - from retailpulse.config import path_for
+15 | from retailpulse.utils import ensure_dir, sha256_file, utc_now_iso, write_json
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src\retailpulse\modeling.py:16:1
+   |
+15 |   matplotlib.use("Agg")
+16 | / import matplotlib.pyplot as plt
+17 | | import mlflow
+18 | | import mlflow.pyfunc
+19 | | import numpy as np
+20 | | import pandas as pd
+21 | | import seaborn as sns
+22 | | from imblearn.over_sampling import SMOTE
+23 | | from imblearn.pipeline import Pipeline as ImbPipeline
+24 | | from sklearn.calibration import calibration_curve
+25 | | from sklearn.compose import ColumnTransformer
+26 | | from sklearn.dummy import DummyClassifier
+27 | | from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
+28 | | from sklearn.feature_extraction.text import TfidfVectorizer
+29 | | from sklearn.impute import SimpleImputer
+30 | | from sklearn.inspection import permutation_importance
+31 | | from sklearn.linear_model import LogisticRegression
+32 | | from sklearn.metrics import (
+33 | |     accuracy_score,
+34 | |     average_precision_score,
+35 | |     balanced_accuracy_score,
+36 | |     brier_score_loss,
+37 | |     classification_report,
+38 | |     confusion_matrix,
+39 | |     f1_score,
+40 | |     precision_recall_curve,
+41 | |     precision_score,
+42 | |     recall_score,
+43 | |     roc_auc_score,
+44 | |     roc_curve,
+45 | | )
+46 | | from sklearn.model_selection import RandomizedSearchCV, StratifiedKFold
+47 | | from sklearn.pipeline import Pipeline
+48 | | from sklearn.preprocessing import OneHotEncoder, StandardScaler
+49 | | from sklearn.decomposition import TruncatedSVD
+50 | |
+51 | | from retailpulse.config import PROJECT_ROOT
+52 | | from retailpulse.features import CATEGORICAL_FEATURES, NUMERIC_FEATURES, TEXT_FEATURE, feature_columns
+53 | | from retailpulse.utils import safe_divide, utc_now_iso, write_json
+   | |__________________________________________________________________^
+54 |
+55 |   LOGGER = logging.getLogger(__name__)
+   |
+help: Organize imports
+   |
+25 | from sklearn.compose import ColumnTransformer
+26 + from sklearn.decomposition import TruncatedSVD
+27 | from sklearn.dummy import DummyClassifier
+--------------------------------------------------------------------------------
+49 | from sklearn.preprocessing import OneHotEncoder, StandardScaler
+   - from sklearn.decomposition import TruncatedSVD
+50 |
+51 | from retailpulse.config import PROJECT_ROOT
+   - from retailpulse.features import CATEGORICAL_FEATURES, NUMERIC_FEATURES, TEXT_FEATURE, feature_columns
+52 + from retailpulse.features import (
+53 +     CATEGORICAL_FEATURES,
+54 +     NUMERIC_FEATURES,
+55 +     TEXT_FEATURE,
+56 +     feature_columns,
+57 + )
+58 | from retailpulse.utils import safe_divide, utc_now_iso, write_json
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src\retailpulse\pipeline.py:3:1
+   |
+ 1 |   """End-to-end RetailPulse pipeline orchestration."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import argparse
+ 6 | | import logging
+ 7 | | from pathlib import Path
+ 8 | | from typing import Any
+ 9 | |
+10 | | import pandas as pd
+11 | |
+12 | | from retailpulse.clean import clean_transactions, revenue_transactions
+13 | | from retailpulse.config import load_config, setup_logging
+14 | | from retailpulse.dashboard_data import build_dashboard_data
+15 | | from retailpulse.eda import run_eda
+16 | | from retailpulse.features import build_train_test, feature_data_dictionary
+17 | | from retailpulse.ingest import ensure_data, load_country_reference
+18 | | from retailpulse.modeling import load_model, train_and_track
+19 | | from retailpulse.selection import run_feature_selection
+20 | | from retailpulse.utils import read_json, utc_now_iso, write_json
+21 | | from retailpulse.validate import validate_transactions, write_validation_json, write_validation_report
+   | |______________________________________________________________________________________________________^
+22 |
+23 |   LOGGER = logging.getLogger(__name__)
+   |
+help: Organize imports
+   |
+20 | from retailpulse.utils import read_json, utc_now_iso, write_json
+   - from retailpulse.validate import validate_transactions, write_validation_json, write_validation_report
+21 + from retailpulse.validate import (
+22 +     validate_transactions,
+23 +     write_validation_json,
+24 +     write_validation_report,
+25 + )
+26 |
+   |
+
+F401 [*] `retailpulse.utils.read_json` imported but unused
+  --> src\retailpulse\pipeline.py:20:31
+   |
+18 | from retailpulse.modeling import load_model, train_and_track
+19 | from retailpulse.selection import run_feature_selection
+20 | from retailpulse.utils import read_json, utc_now_iso, write_json
+   |                               ^^^^^^^^^
+21 | from retailpulse.validate import validate_transactions, write_validation_json, write_validation_report
+   |
+help: Remove unused import: `retailpulse.utils.read_json`
+   |
+19 | from retailpulse.selection import run_feature_selection
+   - from retailpulse.utils import read_json, utc_now_iso, write_json
+20 + from retailpulse.utils import utc_now_iso, write_json
+21 | from retailpulse.validate import validate_transactions, write_validation_json, write_validation_report
+   |
+
+F401 [*] `datetime.datetime` imported but unused
+  --> src\retailpulse\validate.py:8:22
+   |
+ 6 | import logging
+ 7 | from dataclasses import dataclass, field
+ 8 | from datetime import datetime
+   |                      ^^^^^^^^
+ 9 | from pathlib import Path
+10 | from typing import Any
+   |
+help: Remove unused import: `datetime.datetime`
+  |
+7 | from dataclasses import dataclass, field
+  - from datetime import datetime
+8 | from pathlib import Path
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests\test_features.py:3:1
+   |
+ 1 |   """Tests for leakage-safe snapshot features, labels, RFM, and risk bands."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import pandas as pd
+ 6 | |
+ 7 | | from retailpulse.clean import clean_transactions
+ 8 | | from retailpulse.features import (
+ 9 | |     CATEGORICAL_FEATURES,
+10 | |     NUMERIC_FEATURES,
+11 | |     TEXT_FEATURE,
+12 | |     add_risk_bands,
+13 | |     add_rfm_segments,
+14 | |     build_customer_features,
+15 | |     build_snapshot_dataset,
+16 | |     build_train_test,
+17 | |     feature_columns,
+18 | |     feature_data_dictionary,
+19 | | )
+   | |_^
+help: Organize imports
+   |
+11 |     TEXT_FEATURE,
+12 +     add_rfm_segments,
+13 |     add_risk_bands,
+   -     add_rfm_segments,
+14 |     build_customer_features,
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests\test_ingest.py:3:1
+   |
+ 1 |   """Tests for ingestion helpers and API fallback behaviour."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import pandas as pd
+ 6 | | import pytest
+ 7 | |
+ 8 | | from retailpulse.ingest import download as download_module
+ 9 | | from retailpulse.ingest.api import COUNTRY_ALIASES, FALLBACK_REGIONS, _fallback_frame, enrich_country_region, fetch_countries
+10 | | from retailpulse.ingest.download import create_sample, normalize_raw_columns
+   | |____________________________________________________________________________^
+help: Organize imports
+   |
+8  | from retailpulse.ingest import download as download_module
+   - from retailpulse.ingest.api import COUNTRY_ALIASES, FALLBACK_REGIONS, _fallback_frame, enrich_country_region, fetch_countries
+9  + from retailpulse.ingest.api import (
+10 +     COUNTRY_ALIASES,
+11 +     FALLBACK_REGIONS,
+12 +     _fallback_frame,
+13 +     enrich_country_region,
+14 +     fetch_countries,
+15 + )
+16 | from retailpulse.ingest.download import create_sample, normalize_raw_columns
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests\test_utils.py:3:1
+   |
+ 1 |   """Tests for shared helpers and configuration."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import json
+ 6 | |
+ 7 | | import pandas as pd
+ 8 | | import pytest
+ 9 | |
+10 | | from retailpulse.config import PROJECT_ROOT, load_config
+11 | | from retailpulse.utils import add_months, format_currency, safe_divide, sha256_file, slugify, write_json
+   | |________________________________________________________________________________________________________^
+help: Organize imports
+   |
+10 | from retailpulse.config import PROJECT_ROOT, load_config
+   - from retailpulse.utils import add_months, format_currency, safe_divide, sha256_file, slugify, write_json
+11 + from retailpulse.utils import (
+12 +     add_months,
+13 +     format_currency,
+14 +     safe_divide,
+15 +     sha256_file,
+16 +     slugify,
+17 +     write_json,
+18 + )
+19 |
+   |
+
+Found 14 errors.
+[*] 10 fixable with `--fix` (4 unsafe fixes available with `--fix --unsafe-fixes`).

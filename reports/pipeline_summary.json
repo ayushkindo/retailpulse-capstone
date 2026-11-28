@@ -1,0 +1,202 @@
+{
+  "generated_at": "2026-11-27T15:46:11+00:00",
+  "sample_mode": false,
+  "cleaning": {
+    "input_rows": 1067371,
+    "steps": [
+      {
+        "step": "drop_required_nulls",
+        "rows_removed": 0
+      },
+      {
+        "step": "drop_exact_duplicates",
+        "rows_removed": 34337
+      },
+      {
+        "step": "date_range_filter",
+        "rows_removed": 0
+      }
+    ],
+    "output_rows": 1033034,
+    "customers": 5942,
+    "invoices": 53628,
+    "date_min": "2009-12-01 07:45:00",
+    "date_max": "2011-12-09 12:50:00",
+    "missing_customer_rows": 235151,
+    "missing_customer_share": 0.2276,
+    "cancellation_rows": 19104,
+    "return_rows": 22497,
+    "zero_price_rows": 6019,
+    "outlier_quantity_rows": 60856,
+    "outlier_price_rows": 25423,
+    "outlier_method": "IQR",
+    "quantity_iqr_bounds": [
+      0.0,
+      45.0
+    ],
+    "price_iqr_bounds": [
+      0.0,
+      12.850000000000001
+    ],
+    "revenue_total": 20317032.457999997
+  },
+  "validation": {
+    "validated_at": "2026-11-27T15:38:42+00:00",
+    "passed": true,
+    "rows": 1033034,
+    "columns": 29,
+    "customers": 5942,
+    "invoices": 53628,
+    "date_min": "2009-12-01 07:45:00",
+    "date_max": "2011-12-09 12:50:00",
+    "missing_customer_share": 0.2276,
+    "missing_description_share": 0.0041,
+    "duplicate_invoice_lines": 0,
+    "negative_price_rows": 5,
+    "outlier_share": 0.0822,
+    "revenue_total": 20317032.457999997
+  },
+  "split": {
+    "train_snapshot": "2010-12-01",
+    "test_snapshot": "2011-06-01",
+    "train_rows": 4266,
+    "test_rows": 4338,
+    "train_churn_rate": 0.5192217533989686,
+    "test_churn_rate": 0.43084370677731676,
+    "observation_months": 12,
+    "label_months": 6
+  },
+  "selection": {
+    "selected_features": [
+      "avg_basket_items",
+      "avg_unit_price",
+      "frequency_orders",
+      "items_total",
+      "max_order_value",
+      "monetary_last_90d",
+      "monetary_total",
+      "nov_dec_revenue_share",
+      "orders_last_90d",
+      "purchase_interval_mean",
+      "purchase_interval_std",
+      "q4_revenue_share",
+      "recency_days",
+      "tenure_days",
+      "unique_products"
+    ],
+    "n_selected": 15,
+    "cv_all_pr_auc": 0.7521098702817491,
+    "cv_selected_pr_auc": 0.7556039998057648,
+    "pca_two_component_variance": 0.39635003433515026,
+    "tsne_sample": 1800
+  },
+  "training": {
+    "best_model": "random_forest",
+    "best_label": "Random forest",
+    "metrics": {
+      "roc_auc": 0.784,
+      "pr_auc": 0.6969,
+      "brier_score": 0.2033,
+      "default_threshold": {
+        "threshold": 0.5,
+        "accuracy": 0.6793453204241586,
+        "balanced_accuracy": 0.7027692341698376,
+        "precision": 0.5859094176851186,
+        "recall": 0.8721241305510968,
+        "f1": 0.7009245323586325,
+        "tn": 1317,
+        "fp": 1152,
+        "fn": 239,
+        "tp": 1630
+      },
+      "f1_threshold": {
+        "threshold": 0.4872,
+        "accuracy": 0.6781927155371139,
+        "balanced_accuracy": 0.7034469801136012,
+        "precision": 0.5833039802747446,
+        "recall": 0.8860353130016051,
+        "f1": 0.703483432455395,
+        "tn": 1286,
+        "fp": 1183,
+        "fn": 213,
+        "tp": 1656
+      },
+      "recall_target_threshold": {
+        "threshold": 0.696,
+        "accuracy": 0.7033195020746889,
+        "balanced_accuracy": 0.6907394874615376,
+        "precision": 0.6753012048192771,
+        "recall": 0.5997859818084538,
+        "f1": 0.6353074525361292,
+        "tn": 1930,
+        "fp": 539,
+        "fn": 748,
+        "tp": 1121
+      },
+      "chosen_threshold": 0.4872,
+      "lift_at_10pct": 1.8493,
+      "capture_at_10pct": 0.1846,
+      "lift_at_20pct": 1.7187,
+      "capture_at_20pct": 0.3435,
+      "classification_report": {
+        "0": {
+          "precision": 0.846401028277635,
+          "recall": 0.5334143377885784,
+          "f1-score": 0.6544099378881988,
+          "support": 2469.0
+        },
+        "1": {
+          "precision": 0.5859094176851186,
+          "recall": 0.8721241305510968,
+          "f1-score": 0.7009245323586325,
+          "support": 1869.0
+        },
+        "accuracy": 0.6793453204241586,
+        "macro avg": {
+          "precision": 0.7161552229813768,
+          "recall": 0.7027692341698376,
+          "f1-score": 0.6776672351234156,
+          "support": 4338.0
+        },
+        "weighted avg": {
+          "precision": 0.7341698571855618,
+          "recall": 0.6793453204241586,
+          "f1-score": 0.6744504581890842,
+          "support": 4338.0
+        }
+      },
+      "threshold_search": {
+        "f1_threshold": 0.4872,
+        "recall_target_threshold": 0.696,
+        "best_f1": 0.7035
+      }
+    },
+    "model_path": "C:\\Users\\ayush\\retailpulse-capstone\\models\\churn_pipeline.joblib",
+    "mlflow_run_id": "70ee84dacbf54cd1bf6ea1c418503166"
+  },
+  "dashboard": {
+    "total_revenue": 20475708.597999997,
+    "total_orders": 40077,
+    "total_customers": 5878,
+    "average_order_value": 510.90921471167997,
+    "return_rate": 0.09336452222230651,
+    "churn_rate": 0.43084370677731676,
+    "high_risk_customers": 2283,
+    "high_risk_revenue": 1192023.52,
+    "high_risk_share": 0.5262793914246197,
+    "model_pr_auc": 0.6969,
+    "model_roc_auc": 0.784,
+    "model_capture_at_10pct": 0.1846,
+    "date_min": "2009-12-01 07:45:00",
+    "date_max": "2011-12-09 12:50:00",
+    "snapshot": "2011-06-01",
+    "train_rows": 4266,
+    "test_rows": 4338
+  },
+  "reports": {
+    "data_quality": "C:\\Users\\ayush\\retailpulse-capstone\\reports\\data_quality.html",
+    "eda_summary": "C:\\Users\\ayush\\retailpulse-capstone\\reports\\eda_summary.json",
+    "metrics": "C:\\Users\\ayush\\retailpulse-capstone\\reports\\metrics.json",
+    "model_comparison": "C:\\Users\\ayush\\retailpulse-capstone\\reports\\model_comparison.csv"
+  }
+}

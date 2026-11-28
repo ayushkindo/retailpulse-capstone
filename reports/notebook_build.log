@@ -1,0 +1,9 @@
+C:\Users\ayush\retailpulse-capstone\.venv\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+Executed C:\Users\ayush\retailpulse-capstone\notebooks\01_data_acquisition.ipynb
+Executed C:\Users\ayush\retailpulse-capstone\notebooks\02_cleaning_validation.ipynb
+Executed C:\Users\ayush\retailpulse-capstone\notebooks\03_eda_insights.ipynb
+Executed C:\Users\ayush\retailpulse-capstone\notebooks\04_feature_engineering.ipynb
+Executed C:\Users\ayush\retailpulse-capstone\notebooks\05_modeling_experiments.ipynb
+Executed C:\Users\ayush\retailpulse-capstone\notebooks\06_explainability.ipynb
+Notebooks 01–06 complete. Run notebook_07 after screenshots.

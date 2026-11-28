@@ -1,0 +1,3 @@
+variant,n_features,mean_pr_auc,std
+All numeric features,21,0.7521098702817491,0.02462537980002751
+Selected numeric features,15,0.7556039998057648,0.02371263208610401

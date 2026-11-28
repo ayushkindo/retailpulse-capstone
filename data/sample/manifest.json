@@ -1,0 +1,29 @@
+{
+  "project": "RetailPulse",
+  "generated_at": "2026-11-27T14:59:37+00:00",
+  "source": {
+    "name": "Online Retail II",
+    "url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+    "dataset_page": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+    "citation": "Chen, D. (2012). Online Retail II. UCI Machine Learning Repository. DOI: 10.24432/C5CG6D."
+  },
+  "files": {
+    "raw_parquet": {
+      "path": "C:\\Users\\ayush\\retailpulse-capstone\\data\\raw\\online_retail_ii_raw.parquet",
+      "bytes": 7274022,
+      "sha256": "81095e229014f4b74db11340c1df7ffa6cdba0a0ac2699339a9e09ff7289d286",
+      "rows": 1067371
+    },
+    "sample_parquet": {
+      "path": "C:\\Users\\ayush\\retailpulse-capstone\\data\\sample\\online_retail_sample.parquet",
+      "bytes": 622929,
+      "sha256": "dab76df0d4251ad6dd45d4913888c60b6a163b673c46fc67d687abc330604a23",
+      "rows": 80000
+    },
+    "source_zip": {
+      "path": "C:\\Users\\ayush\\retailpulse-capstone\\data\\raw\\online_retail_ii.zip",
+      "bytes": 45622418,
+      "sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb"
+    }
+  }
+}

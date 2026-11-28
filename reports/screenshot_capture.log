@@ -1,0 +1,16 @@
+Started C:\Users\ayush\retailpulse-capstone\.venv\Scripts\python.exe -m streamlit run dashboard/app.py --server.headless true --server.port 8501 --browser.gatherUsageStats false (pid 4808)
+Reusing server on port 5000
+Captured docs\screenshots\08_dashboard_executive.png
+Captured docs\screenshots\09_dashboard_revenue.png
+Captured docs\screenshots\10_dashboard_customers.png
+Captured docs\screenshots\11_dashboard_churn_lab.png
+Captured docs\screenshots\12_dashboard_data_quality.png
+Captured docs\screenshots\06_mlflow_experiments.png
+Captured docs\screenshots\07_mlflow_run_detail.png
+Captured docs\screenshots\07b_mlflow_artifacts.png
+Captured docs\screenshots\03_data_quality_report.png
+Captured docs\screenshots\13_pytest_report.png
+Captured docs\screenshots\04_notebook_eda.png
+Captured docs\screenshots\05_notebook_shap.png
+Captured docs\screenshots\14_model_card.png
+Wrote C:\Users\ayush\retailpulse-capstone\docs\screenshots\manifest.json

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RetailPulse Data Quality Report</title>
+<style>
+  :root { --ink:#12263a; --muted:#5b6b7c; --teal:#0f766e; --amber:#b45309; --red:#b91c1c; --paper:#f6f8fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Segoe UI, Arial, sans-serif; color:var(--ink); background:var(--paper); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 36px 28px 60px; }
+  header { border-bottom: 4px solid var(--teal); padding-bottom: 18px; margin-bottom: 26px; }
+  h1 { margin:0 0 6px; font-size: 34px; letter-spacing:-0.5px; }
+  h2 { margin-top: 34px; font-size: 22px; border-left: 5px solid var(--teal); padding-left: 12px; }
+  .sub { color:var(--muted); font-size: 14px; }
+  .status { display:inline-block; padding:6px 12px; border-radius:999px; color:#fff; font-weight:700; font-size:13px; }
+  .status.pass { background:var(--teal); } .status.fail { background:var(--red); }
+  .cards { display:grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0; }
+  .card { background:#fff; border:1px solid #dce4ee; border-radius:12px; padding:14px 16px; box-shadow:0 1px 2px rgba(16,24,40,.04); }
+  .card-label { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.4px; }
+  .card-value { font-size:20px; font-weight:700; margin-top:4px; }
+  .data-table { width:100%; border-collapse:collapse; background:#fff; font-size:13px; border:1px solid #dce4ee; }
+  .data-table th { background:#e8f1f4; text-align:left; padding:9px 10px; border-bottom:1px solid #cfdae5; }
+  .data-table td { padding:8px 10px; border-bottom:1px solid #edf1f5; vertical-align:top; }
+  .data-table tr:nth-child(even) td { background:#fbfcfe; }
+  .muted { color:var(--muted); }
+  .note { background:#fff7ed; border-left:4px solid var(--amber); padding:12px 14px; border-radius:6px; font-size:13px; }
+  footer { margin-top: 40px; color:var(--muted); font-size:12px; border-top:1px solid #dce4ee; padding-top:14px; }
+  @media (max-width: 800px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>RetailPulse — Data Quality Report</h1>
+  <div class="sub">Online Retail II · schema, missingness, outliers and flag consistency · generated 2026-11-27T15:38:42+00:00</div>
+  <p><span class="status pass">PASSED</span></p>
+</header>
+<div class="cards"><div class='card'><div class='card-label'>Rows</div><div class='card-value'>1,033,034</div></div><div class='card'><div class='card-label'>Customers</div><div class='card-value'>5,942</div></div><div class='card'><div class='card-label'>Invoices</div><div class='card-value'>53,628</div></div><div class='card'><div class='card-label'>Date range</div><div class='card-value'>2009-12-01 → 2011-12-09</div></div><div class='card'><div class='card-label'>Missing Customer ID</div><div class='card-value'>22.76%</div></div><div class='card'><div class='card-label'>Outliers flagged</div><div class='card-value'>8.22%</div></div><div class='card'><div class='card-label'>Revenue</div><div class='card-value'>£20,317,032</div></div><div class='card'><div class='card-label'>Status</div><div class='card-value'>PASSED</div></div></div>
+<h2>Validation checks</h2>
+<table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Check</th>
+      <th>Status</th>
+      <th>Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Required columns present</td>
+      <td>PASS</td>
+      <td>All required columns present</td>
+    </tr>
+    <tr>
+      <td>Pandera schema</td>
+      <td>PASS</td>
+      <td>All declared dtypes and value checks passed</td>
+    </tr>
+    <tr>
+      <td>Minimum row count</td>
+      <td>PASS</td>
+      <td>1,033,034 rows (minimum 1,000)</td>
+    </tr>
+    <tr>
+      <td>Missing Customer ID threshold</td>
+      <td>PASS</td>
+      <td>22.76% missing (limit 30.00%)</td>
+    </tr>
+    <tr>
+      <td>Missing description threshold</td>
+      <td>PASS</td>
+      <td>0.41% missing (limit 1.00%)</td>
+    </tr>
+    <tr>
+      <td>Invoice date range</td>
+      <td>PASS</td>
+      <td>2009-12-01 07:45:00 to 2011-12-09 12:50:00</td>
+    </tr>
+    <tr>
+      <td>Duplicate invoice lines</td>
+      <td>PASS</td>
+      <td>0 duplicates</td>
+    </tr>
+    <tr>
+      <td>Quantity is non-zero</td>
+      <td>PASS</td>
+      <td>0 zero rows</td>
+    </tr>
+    <tr>
+      <td>Negative prices flagged (warning)</td>
+      <td>WARN</td>
+      <td>5 accounting adjustment row(s); excluded from sales and revenue</td>
+    </tr>
+    <tr>
+      <td>Revenue arithmetic</td>
+      <td>PASS</td>
+      <td>max diff 0.0000</td>
+    </tr>
+    <tr>
+      <td>Cancellation flag consistency</td>
+      <td>PASS</td>
+      <td>Flags match C-prefixed invoices</td>
+    </tr>
+    <tr>
+      <td>Return flag consistency</td>
+      <td>PASS</td>
+      <td>Negative quantities are flagged as returns</td>
+    </tr>
+    <tr>
+      <td>Country region populated</td>
+      <td>PASS</td>
+      <td>No null regions</td>
+    </tr>
+    <tr>
+      <td>Outlier share (warning)</td>
+      <td>WARN</td>
+      <td>8.22% flagged by IQR; retained with flags</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Missingness</h2>
+<table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Column</th>
+      <th>Missing count</th>
+      <th>Missing %</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>customer_id</td>
+      <td>235151</td>
+      <td>22.76</td>
+    </tr>
+    <tr>
+      <td>description</td>
+      <td>4275</td>
+      <td>0.41</td>
+    </tr>
+    <tr>
+      <td>description_norm</td>
+      <td>4275</td>
+      <td>0.41</td>
+    </tr>
+    <tr>
+      <td>quantity</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>invoice_no</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>invoice_date</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>unit_price</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>country</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>source_sheet</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>is_cancellation</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>is_return</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>is_missing_customer</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>stock_code</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>is_zero_or_negative_price</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>revenue</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>product_category</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>is_outlier_quantity</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>is_outlier_price</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>invoice_year</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>invoice_month</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>invoice_day</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>invoice_quarter</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>invoice_week</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>invoice_weekday</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>invoice_hour</td>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Outliers and special rows</h2>
+<table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Flag</th>
+      <th>Rows</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Quantity outlier (IQR)</td>
+      <td>60856</td>
+    </tr>
+    <tr>
+      <td>Price outlier (IQR)</td>
+      <td>25423</td>
+    </tr>
+    <tr>
+      <td>Cancellation</td>
+      <td>19104</td>
+    </tr>
+    <tr>
+      <td>Return / negative quantity</td>
+      <td>22497</td>
+    </tr>
+    <tr>
+      <td>Missing Customer ID</td>
+      <td>235151</td>
+    </tr>
+  </tbody>
+</table>
+<p class="note">Outliers are <strong>flagged, not dropped</strong>. The churn pipeline winsorizes and imputes numeric features inside the training pipeline, so the raw evidence remains auditable.</p>
+<h2>Product category coverage</h2>
+<table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>product_category</th>
+      <th>rows</th>
+      <th>revenue</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Other</td>
+      <td>489681</td>
+      <td>£8,808,049</td>
+    </tr>
+    <tr>
+      <td>Home Decor</td>
+      <td>115806</td>
+      <td>£2,698,112</td>
+    </tr>
+    <tr>
+      <td>Bags &amp; Accessories</td>
+      <td>100418</td>
+      <td>£1,995,906</td>
+    </tr>
+    <tr>
+      <td>Kitchen &amp; Dining</td>
+      <td>104502</td>
+      <td>£1,984,491</td>
+    </tr>
+    <tr>
+      <td>Cards &amp; Stationery</td>
+      <td>74944</td>
+      <td>£901,657</td>
+    </tr>
+    <tr>
+      <td>Christmas</td>
+      <td>40119</td>
+      <td>£721,854</td>
+    </tr>
+    <tr>
+      <td>Garden</td>
+      <td>26003</td>
+      <td>£407,140</td>
+    </tr>
+    <tr>
+      <td>Textiles</td>
+      <td>21215</td>
+      <td>£381,466</td>
+    </tr>
+    <tr>
+      <td>Seasonal &amp; Party</td>
+      <td>16361</td>
+      <td>£358,750</td>
+    </tr>
+    <tr>
+      <td>Toys &amp; Games</td>
+      <td>19173</td>
+      <td>£316,092</td>
+    </tr>
+    <tr>
+      <td>Jewellery</td>
+      <td>24812</td>
+      <td>£281,466</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Schema failure cases</h2>
+<p class='muted'>No schema failure cases.</p>
+<footer>Generated by RetailPulse · source: https://archive.ics.uci.edu/dataset/502/online+retail+ii · citation: Chen, D. (2012). Online Retail II. UCI Machine Learning Repository. DOI: 10.24432/C5CG6D.</footer>
+</div>
+</body>
+</html>

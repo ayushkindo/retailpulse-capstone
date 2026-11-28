@@ -1,0 +1,39 @@
+{
+  "input_rows": 1067371,
+  "steps": [
+    {
+      "step": "drop_required_nulls",
+      "rows_removed": 0
+    },
+    {
+      "step": "drop_exact_duplicates",
+      "rows_removed": 34337
+    },
+    {
+      "step": "date_range_filter",
+      "rows_removed": 0
+    }
+  ],
+  "output_rows": 1033034,
+  "customers": 5942,
+  "invoices": 53628,
+  "date_min": "2009-12-01 07:45:00",
+  "date_max": "2011-12-09 12:50:00",
+  "missing_customer_rows": 235151,
+  "missing_customer_share": 0.2276,
+  "cancellation_rows": 19104,
+  "return_rows": 22497,
+  "zero_price_rows": 6019,
+  "outlier_quantity_rows": 60856,
+  "outlier_price_rows": 25423,
+  "outlier_method": "IQR",
+  "quantity_iqr_bounds": [
+    0.0,
+    45.0
+  ],
+  "price_iqr_bounds": [
+    0.0,
+    12.850000000000001
+  ],
+  "revenue_total": 20317032.457999997
+}

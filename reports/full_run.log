@@ -1,0 +1,83 @@
+21:08:19 | INFO    | __main__ | Stage 1/8 — acquisition
+21:08:19 | INFO    | retailpulse.ingest.download | Loading cached raw parquet: C:\Users\ayush\retailpulse-capstone\data\raw\online_retail_ii_raw.parquet
+21:08:20 | INFO    | __main__ | Stage 2/8 — country enrichment
+21:08:20 | INFO    | retailpulse.ingest.api | Using cached country metadata: C:\Users\ayush\retailpulse-capstone\data\reference\countries.json
+21:08:20 | INFO    | __main__ | Stage 3/8 — cleaning
+21:08:31 | INFO    | retailpulse.clean | Cleaned transactions: 1,033,034 rows, 5,942 customers, 235,151 missing IDs
+21:08:36 | INFO    | __main__ | Stage 4/8 — validation
+21:08:42 | INFO    | retailpulse.validate | Validation passed for 1,033,034 rows
+21:08:42 | INFO    | retailpulse.validate | Wrote validation report: C:\Users\ayush\retailpulse-capstone\reports\data_quality.html
+21:08:42 | INFO    | __main__ | Stage 5/8 — snapshot features and labels
+21:09:01 | INFO    | retailpulse.features | Features for 2010-12-01: 4,266 customers × 26 columns
+21:09:02 | INFO    | retailpulse.features | Labels for 2010-12-01: 4,266 customers, churn rate 51.9%
+21:09:20 | INFO    | retailpulse.features | Features for 2011-06-01: 4,338 customers × 26 columns
+21:09:21 | INFO    | retailpulse.features | Labels for 2011-06-01: 4,338 customers, churn rate 43.1%
+21:09:21 | INFO    | retailpulse.features | Train/test split: {'train_snapshot': '2010-12-01', 'test_snapshot': '2011-06-01', 'train_rows': 4266, 'test_rows': 4338, 'train_churn_rate': 0.5192217533989686, 'test_churn_rate': 0.43084370677731676, 'observation_months': 12, 'label_months': 6}
+21:09:21 | INFO    | __main__ | Stage 6/8 — EDA
+21:09:23 | INFO    | retailpulse.eda | Saved figure: C:\Users\ayush\retailpulse-capstone\reports\figures\01_monthly_revenue.png
+21:09:24 | INFO    | retailpulse.eda | Saved figure: C:\Users\ayush\retailpulse-capstone\reports\figures\02_revenue_by_country.png
+21:09:27 | INFO    | retailpulse.eda | Saved figure: C:\Users\ayush\retailpulse-capstone\reports\figures\03_top_products.png
+21:09:28 | INFO    | retailpulse.eda | Saved figure: C:\Users\ayush\retailpulse-capstone\reports\figures\04_product_pareto.png
+21:09:29 | INFO    | retailpulse.eda | Saved figure: C:\Users\ayush\retailpulse-capstone\reports\figures\05_category_mix.png
+21:09:31 | INFO    | retailpulse.eda | Saved figure: C:\Users\ayush\retailpulse-capstone\reports\figures\06_returns_monthly.png
+21:09:31 | INFO    | retailpulse.eda | Saved figure: C:\Users\ayush\retailpulse-capstone\reports\figures\07_rfm_segments.png
+21:09:32 | INFO    | retailpulse.eda | Saved figure: C:\Users\ayush\retailpulse-capstone\reports\figures\08_churn_by_segment.png
+21:09:33 | INFO    | retailpulse.eda | Saved figure: C:\Users\ayush\retailpulse-capstone\reports\figures\09_correlation_heatmap.png
+21:09:36 | INFO    | retailpulse.eda | Saved figure: C:\Users\ayush\retailpulse-capstone\reports\figures\10_cohort_retention.png
+21:09:36 | INFO    | retailpulse.eda | Saved figure: C:\Users\ayush\retailpulse-capstone\reports\figures\11_feature_distributions.png
+21:09:39 | INFO    | retailpulse.eda | EDA complete: C:\Users\ayush\retailpulse-capstone\reports
+21:09:39 | INFO    | __main__ | Stage 7/8 — feature selection and modelling
+21:09:57 | INFO    | retailpulse.selection | Feature selection: 15 selected; CV PR-AUC all=0.7521 selected=0.7556
+21:09:57 | INFO    | retailpulse.modeling | Training dummy (smote=False)
+21:10:02 | INFO    | alembic.runtime.plugins | setup plugin alembic.autogenerate.schemas
+21:10:02 | INFO    | alembic.runtime.plugins | setup plugin alembic.autogenerate.tables
+21:10:02 | INFO    | alembic.runtime.plugins | setup plugin alembic.autogenerate.types
+21:10:02 | INFO    | alembic.runtime.plugins | setup plugin alembic.autogenerate.constraints
+21:10:02 | INFO    | alembic.runtime.plugins | setup plugin alembic.autogenerate.defaults
+21:10:02 | INFO    | alembic.runtime.plugins | setup plugin alembic.autogenerate.comments
+21:10:02 | INFO    | alembic.runtime.plugins | setup plugin alembic.ext.checkconstraint_byname
+21:10:02 | INFO    | alembic.runtime.migration | Context impl SQLiteImpl.
+21:10:02 | INFO    | alembic.runtime.migration | Will assume non-transactional DDL.
+2026/11/27 21:10:03 WARNING mlflow.pyfunc: Failed to infer model signature: Type hint <input: <class 'pandas.core.frame.DataFrame'>, output: <class 'pandas.core.series.Series'>> cannot be used to infer model signature and input example is not provided, model signature cannot be inferred.
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]Downloading artifacts: 100%|##########| 1/1 [00:00<?, ?it/s]Downloading artifacts: 100%|##########| 1/1 [00:00<00:00, 989.92it/s]
+2026/11/27 21:10:18 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+2026/11/27 21:10:18 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+21:10:19 | INFO    | retailpulse.modeling | Training logistic (smote=False)
+2026/11/27 21:10:32 WARNING mlflow.pyfunc: Failed to infer model signature: Type hint <input: <class 'pandas.core.frame.DataFrame'>, output: <class 'pandas.core.series.Series'>> cannot be used to infer model signature and input example is not provided, model signature cannot be inferred.
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]Downloading artifacts: 100%|##########| 1/1 [00:00<00:00, 1003.90it/s]Downloading artifacts: 100%|##########| 1/1 [00:00<00:00, 1003.90it/s]
+2026/11/27 21:10:47 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+2026/11/27 21:10:47 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+21:10:48 | INFO    | retailpulse.modeling | Training logistic_smote (smote=True)
+2026/11/27 21:11:01 WARNING mlflow.pyfunc: Failed to infer model signature: Type hint <input: <class 'pandas.core.frame.DataFrame'>, output: <class 'pandas.core.series.Series'>> cannot be used to infer model signature and input example is not provided, model signature cannot be inferred.
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]Downloading artifacts: 100%|##########| 1/1 [00:00<00:00, 399.31it/s]Downloading artifacts: 100%|##########| 1/1 [00:00<00:00, 399.31it/s]
+2026/11/27 21:11:16 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+2026/11/27 21:11:16 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+21:11:17 | INFO    | retailpulse.modeling | Training random_forest (smote=False)
+2026/11/27 21:11:50 WARNING mlflow.pyfunc: Failed to infer model signature: Type hint <input: <class 'pandas.core.frame.DataFrame'>, output: <class 'pandas.core.series.Series'>> cannot be used to infer model signature and input example is not provided, model signature cannot be inferred.
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]Downloading artifacts: 100%|##########| 1/1 [00:00<00:00, 79.08it/s]Downloading artifacts: 100%|##########| 1/1 [00:00<00:00, 76.04it/s]
+2026/11/27 21:12:05 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+2026/11/27 21:12:05 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+21:12:07 | INFO    | retailpulse.modeling | Training random_forest_smote (smote=True)
+2026/11/27 21:12:36 WARNING mlflow.pyfunc: Failed to infer model signature: Type hint <input: <class 'pandas.core.frame.DataFrame'>, output: <class 'pandas.core.series.Series'>> cannot be used to infer model signature and input example is not provided, model signature cannot be inferred.
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]Downloading artifacts: 100%|##########| 1/1 [00:00<00:00, 286.22it/s]Downloading artifacts: 100%|##########| 1/1 [00:00<00:00, 286.22it/s]
+2026/11/27 21:12:49 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+2026/11/27 21:12:49 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+21:12:50 | INFO    | retailpulse.modeling | Training hist_gradient_boosting (smote=False)
+2026/11/27 21:13:17 WARNING mlflow.pyfunc: Failed to infer model signature: Type hint <input: <class 'pandas.core.frame.DataFrame'>, output: <class 'pandas.core.series.Series'>> cannot be used to infer model signature and input example is not provided, model signature cannot be inferred.
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]Downloading artifacts: 100%|##########| 1/1 [00:00<00:00, 675.63it/s]Downloading artifacts: 100%|##########| 1/1 [00:00<00:00, 675.63it/s]
+2026/11/27 21:13:31 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+2026/11/27 21:13:31 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+21:13:32 | INFO    | retailpulse.modeling | Training hist_gradient_boosting_smote (smote=True)
+2026/11/27 21:13:56 WARNING mlflow.pyfunc: Failed to infer model signature: Type hint <input: <class 'pandas.core.frame.DataFrame'>, output: <class 'pandas.core.series.Series'>> cannot be used to infer model signature and input example is not provided, model signature cannot be inferred.
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]Downloading artifacts: 100%|##########| 1/1 [00:00<00:00, 655.97it/s]Downloading artifacts: 100%|##########| 1/1 [00:00<00:00, 655.97it/s]
+2026/11/27 21:14:10 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+2026/11/27 21:14:10 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+Registered model 'retailpulse_churn' already exists. Creating a new version of this model...
+Created version '2' of model 'retailpulse_churn'.
+21:14:49 | INFO    | retailpulse.modeling | Registered best model in MLflow registry
+21:14:49 | INFO    | retailpulse.modeling | Best model: random_forest (PR-AUC 0.6969)
+21:14:49 | INFO    | __main__ | Stage 8/8 — dashboard data, SQLite and star schema
+21:14:55 | INFO    | retailpulse.dashboard_data | Dashboard data written to C:\Users\ayush\retailpulse-capstone\data\processed\dashboard
+21:15:59 | INFO    | __main__ | SQLite mirror written: C:\Users\ayush\retailpulse-capstone\data\sqlite\retailpulse.db
+21:16:11 | INFO    | __main__ | Star schema exported to C:\Users\ayush\retailpulse-capstone\data\processed\star_schema
+21:16:11 | INFO    | __main__ | Pipeline complete. Best model: Random forest

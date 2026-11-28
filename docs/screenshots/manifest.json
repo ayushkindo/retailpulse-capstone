@@ -1,0 +1,50 @@
+[
+  {
+    "file": "03_data_quality_report.png",
+    "caption": "Blocking data-quality report (HTML evidence)."
+  },
+  {
+    "file": "04_notebook_eda.png",
+    "caption": "Executed EDA notebook with revenue figure."
+  },
+  {
+    "file": "05_notebook_shap.png",
+    "caption": "Executed explainability notebook with SHAP summary."
+  },
+  {
+    "file": "06_mlflow_experiments.png",
+    "caption": "MLflow experiment comparison across seven runs."
+  },
+  {
+    "file": "07_mlflow_run_detail.png",
+    "caption": "MLflow run metrics for the selected model."
+  },
+  {
+    "file": "08_dashboard_executive.png",
+    "caption": "Dashboard: Executive Overview."
+  },
+  {
+    "file": "09_dashboard_revenue.png",
+    "caption": "Dashboard: Revenue & Products."
+  },
+  {
+    "file": "10_dashboard_customers.png",
+    "caption": "Dashboard: Customer Intelligence."
+  },
+  {
+    "file": "11_dashboard_churn_lab.png",
+    "caption": "Dashboard: Churn Lab."
+  },
+  {
+    "file": "12_dashboard_data_quality.png",
+    "caption": "Dashboard: Data Quality & Lineage."
+  },
+  {
+    "file": "13_pytest_report.png",
+    "caption": "Pytest evidence report."
+  },
+  {
+    "file": "14_model_card.png",
+    "caption": "Exported model card."
+  }
+]

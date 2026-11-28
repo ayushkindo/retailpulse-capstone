@@ -1,0 +1,24 @@
+{
+  "selected_features": [
+    "avg_basket_items",
+    "avg_unit_price",
+    "frequency_orders",
+    "items_total",
+    "max_order_value",
+    "monetary_last_90d",
+    "monetary_total",
+    "nov_dec_revenue_share",
+    "orders_last_90d",
+    "purchase_interval_mean",
+    "purchase_interval_std",
+    "q4_revenue_share",
+    "recency_days",
+    "tenure_days",
+    "unique_products"
+  ],
+  "n_selected": 15,
+  "cv_all_pr_auc": 0.7521098702817491,
+  "cv_selected_pr_auc": 0.7556039998057648,
+  "pca_two_component_variance": 0.39635003433515026,
+  "tsne_sample": 1800
+}
